@@ -6,7 +6,9 @@ use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
+use GuzzleHttp\Promise\PromiseInterface;
 use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
 use Psr\Log\LoggerInterface;
 
 class Factory
@@ -18,6 +20,9 @@ class Factory
     }
 
 
+    /**
+     * @return HandlerStack<callable(RequestInterface, array<mixed>): PromiseInterface<ResponseInterface, mixed>>
+     */
     public static function getStack(): HandlerStack
     {
         $stack = HandlerStack::create();

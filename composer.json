@@ -12,10 +12,11 @@
         "role": "Developer"
     }],
     "require": {
-        "guzzlehttp/guzzle": "^7.0",
-        "guzzlehttp/psr7": "^2.0",
+        "guzzlehttp/guzzle": "^8.0",
+        "guzzlehttp/psr7": "^3.0",
         "psr/http-message": "^1.0 || ^2.0",
         "psr/log": "^1.0.2 || ^2.0 || ^3.0",
+        "ext-json": "*",
         "php": "^8.0"
     },
     "require-dev": {

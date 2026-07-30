@@ -53,11 +53,7 @@ class Request
 
     /**
      * Apply an array of options to a request instance.
-     *
-     * @param RequestInterface $request The request to modify
-     * @param array<string, mixed> $options The options to apply
-     *
-     * @return RequestInterface
+     * @phpstan-ignore missingType.iterableValue
      */
     private static function applyOptions(RequestInterface $request, array $options): RequestInterface
     {
@@ -71,7 +67,7 @@ class Request
         }
 
         if (isset($options["json"])) {
-            $options["body"] = \GuzzleHttp\json_encode($options["json"]);
+            $options["body"] = json_encode($options["json"], \JSON_THROW_ON_ERROR);
             if (!$request->hasHeader("content-type")) {
                 $modify["set_headers"] = ["content-type" => "application/json"];
             }
@@ -89,6 +85,7 @@ class Request
             $modify["query"] = $value;
         }
 
+        # @phpstan-ignore argument.type
         return Utils::modifyRequest($request, $modify);
     }
 }

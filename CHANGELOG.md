@@ -1,6 +1,14 @@
 Changelog
 =========
 
+## 0.7.0 - 2026-07-30
+
+# Changed
+
+* [Dependencies] Switched to Guzzle 8.
+
+--------
+
 ## 0.6.0 - 2026-07-30
 
 # Changed

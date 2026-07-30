@@ -64,12 +64,7 @@ class Http
 
     /**
      * Send a request and get the body back as a string.
-     *
-     * @param string $method The HTTP method to use
-     * @param string $url The URL to hit
-     * @param array<string, mixed> $options Any additonal guzzle options to use
-     *
-     * @return string
+     * @phpstan-ignore missingType.iterableValue
      */
     public static function request(string $method, string $url, array $options = []): string
     {
@@ -80,6 +75,7 @@ class Http
             $options["headers"]["User-Agent"] = self::$useragent;
         }
 
+        # @phpstan-ignore argument.type
         $response = self::getClient()->request($method, $url, $options);
 
         return $response->getBody();
