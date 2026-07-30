@@ -1,7 +1,11 @@
 Changelog
 =========
 
-## x.y.z - UNRELEASED
+## 0.6.0 - 2026-07-30
+
+# Changed
+
+* [Support] Added support for PHP 8.3, 8.4, and 8.5.
 
 --------
 
