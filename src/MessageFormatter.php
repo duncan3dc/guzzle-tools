@@ -14,8 +14,8 @@ class MessageFormatter implements MessageFormatterInterface
 {
     public function format(
         RequestInterface $request,
-        ResponseInterface $response = null,
-        \Throwable $error = null,
+        ?ResponseInterface $response = null,
+        ?\Throwable $error = null,
     ): string {
         $message = str_repeat("<", 80) . "\n";
 

@@ -10,6 +10,7 @@ class Logger implements LoggerInterface
     use LoggerTrait;
 
     /**
+     * @param string|\Stringable $message
      * @param array<string, string> $context
      */
     public function log($level, $message, array $context = []): void
